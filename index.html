@@ -1,0 +1,1034 @@
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Coding Solutions | Digital Architect</title>
+    <meta name="description" content="Premium digital experiences — Web, Mobile, AI & Cloud solutions built with cutting-edge technology." />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#93000a",
+              "on-error-container": "#ffdad6",
+              background: "#0a0a0f",
+              "surface-container": "#13131a",
+              "on-primary-fixed-variant": "#003cad",
+              secondary: "#b8c4ff",
+              "tertiary-fixed": "#dde1ff",
+              "inverse-on-surface": "#303030",
+              "secondary-container": "#0041dd",
+              "surface-tint": "#b5c4ff",
+              "outline-variant": "#434654",
+              "primary-fixed": "#dce1ff",
+              "on-background": "#e2e2e2",
+              "surface-dim": "#0a0a0f",
+              "inverse-primary": "#1f53d3",
+              "surface-variant": "#1a1a25",
+              tertiary: "#b7c4ff",
+              "surface-container-high": "#1f1f2e",
+              "on-tertiary-container": "#002073",
+              "on-surface-variant": "#9ca0b8",
+              outline: "#8d90a0",
+              "tertiary-fixed-dim": "#b7c4ff",
+              "on-primary": "#00287b",
+              "on-surface": "#e2e2e2",
+              "tertiary-container": "#6d8af9",
+              "surface-container-highest": "#282840",
+              "inverse-surface": "#e2e2e2",
+              "on-tertiary-fixed-variant": "#163ca9",
+              "on-tertiary-fixed": "#001452",
+              "on-secondary-container": "#bcc7ff",
+              "surface-bright": "#393939",
+              "surface-container-lowest": "#06060a",
+              "on-error": "#690005",
+              "secondary-fixed-dim": "#b8c4ff",
+              surface: "#0a0a0f",
+              primary: "#8ba2ff",
+              "on-secondary-fixed-variant": "#0036bc",
+              "on-secondary": "#002486",
+              "surface-container-low": "#0f0f18",
+              "on-secondary-fixed": "#001355",
+              "on-primary-container": "#00236d",
+              "on-primary-fixed": "#00164d",
+              "on-tertiary": "#002682",
+              "secondary-fixed": "#dde1ff",
+              error: "#ffb4ab",
+              "primary-fixed-dim": "#b5c4ff",
+              "primary-container": "#648aff",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "1.5rem",
+              full: "9999px",
+            },
+            fontFamily: {
+              headline: ["Space Grotesk"],
+              body: ["Manrope"],
+              label: ["Manrope"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* ── Smooth scroll ── */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #050510;
+        min-height: 100vh;
+        color: #e2e2e2;
+        overflow-x: hidden;
+      }
+
+      /* ── Custom Scrollbar ── */
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: rgba(139, 162, 255, 0.25); border-radius: 999px; }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(139, 162, 255, 0.45); }
+
+      ::selection {
+        background: rgba(139, 162, 255, 0.35);
+        color: #fff;
+      }
+
+      /* ── Animated Background ── */
+      .bg-grid {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background-image:
+          linear-gradient(rgba(139, 162, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(139, 162, 255, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        mask-image: radial-gradient(ellipse 70% 50% at 50% 30%, black 20%, transparent 100%);
+        -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 30%, black 20%, transparent 100%);
+      }
+
+      /* ── Floating Orbs ── */
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(100px);
+        pointer-events: none;
+        z-index: 0;
+        will-change: transform;
+      }
+
+      .orb-1 {
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(30, 64, 175, 0.35), transparent 65%);
+        top: -10%;
+        right: -5%;
+        animation: orbFloat1 20s ease-in-out infinite;
+      }
+
+      .orb-2 {
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(99, 102, 241, 0.2), transparent 65%);
+        bottom: 10%;
+        left: -8%;
+        animation: orbFloat2 25s ease-in-out infinite;
+      }
+
+      .orb-3 {
+        width: 350px;
+        height: 350px;
+        background: radial-gradient(circle, rgba(139, 92, 246, 0.15), transparent 65%);
+        top: 50%;
+        right: 20%;
+        animation: orbFloat3 18s ease-in-out infinite;
+      }
+
+      @keyframes orbFloat1 {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        25% { transform: translate(-40px, 30px) scale(1.05); }
+        50% { transform: translate(20px, -20px) scale(0.95); }
+        75% { transform: translate(-20px, -40px) scale(1.1); }
+      }
+
+      @keyframes orbFloat2 {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        33% { transform: translate(50px, -30px) scale(1.08); }
+        66% { transform: translate(-30px, 40px) scale(0.92); }
+      }
+
+      @keyframes orbFloat3 {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(-60px, 30px) scale(1.12); }
+      }
+
+      /* ── Glassmorphism ── */
+      .glass-panel {
+        background: rgba(15, 15, 25, 0.55);
+        backdrop-filter: blur(24px) saturate(1.5);
+        -webkit-backdrop-filter: blur(24px) saturate(1.5);
+        border: 1px solid rgba(139, 162, 255, 0.06);
+      }
+
+      .glass-panel-hover {
+        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .glass-panel-hover:hover {
+        background: rgba(20, 20, 35, 0.65);
+        border-color: rgba(139, 162, 255, 0.15);
+        box-shadow:
+          0 0 0 1px rgba(139, 162, 255, 0.08),
+          0 20px 60px -15px rgba(0, 0, 0, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        transform: translateY(-4px);
+      }
+
+      /* ── Hero Gradient ── */
+      .hero-gradient {
+        background: linear-gradient(135deg, #8ba2ff 0%, #648aff 50%, #5a5fff 100%);
+      }
+
+      /* ── Material Icons ── */
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+
+      /* ── Reveal Animations ── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal.revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .reveal-left {
+        opacity: 0;
+        transform: translateX(-50px);
+        transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal-left.revealed {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .reveal-right {
+        opacity: 0;
+        transform: translateX(50px);
+        transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal-right.revealed {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .reveal-scale {
+        opacity: 0;
+        transform: scale(0.85);
+        transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal-scale.revealed {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* ── Text Gradient Animation ── */
+      .text-gradient {
+        background: linear-gradient(135deg, #8ba2ff, #a78bfa, #8ba2ff);
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientShift 4s ease-in-out infinite;
+      }
+
+      @keyframes gradientShift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+
+      /* ── Typewriter Cursor ── */
+      .typewriter-cursor {
+        display: inline-block;
+        width: 3px;
+        height: 1em;
+        background: #8ba2ff;
+        margin-left: 4px;
+        vertical-align: text-bottom;
+        animation: cursorBlink 1s steps(1) infinite;
+      }
+
+      @keyframes cursorBlink {
+        0%, 50% { opacity: 1; }
+        51%, 100% { opacity: 0; }
+      }
+
+      /* ── Pulse Dot ── */
+      .pulse-dot {
+        position: relative;
+      }
+
+      .pulse-dot::after {
+        content: '';
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        background: rgba(34, 197, 94, 0.3);
+        animation: dotPulse 2s ease-in-out infinite;
+      }
+
+      @keyframes dotPulse {
+        0%, 100% { transform: scale(1); opacity: 0.5; }
+        50% { transform: scale(1.8); opacity: 0; }
+      }
+
+      /* ── Icon Container Glow ── */
+      .icon-glow {
+        position: relative;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .icon-glow::before {
+        content: '';
+        position: absolute;
+        inset: -4px;
+        border-radius: inherit;
+        background: linear-gradient(135deg, rgba(139, 162, 255, 0.2), rgba(100, 138, 255, 0.1));
+        opacity: 0;
+        transition: opacity 0.4s;
+        filter: blur(8px);
+      }
+
+      .group:hover .icon-glow::before {
+        opacity: 1;
+      }
+
+      .group:hover .icon-glow {
+        transform: scale(1.1) rotate(-3deg);
+      }
+
+      /* ── Tech Tag Hover ── */
+      .tech-tag {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .tech-tag::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(139, 162, 255, 0.15), rgba(99, 102, 241, 0.08));
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .tech-tag:hover {
+        transform: translateY(-2px) scale(1.05);
+        border-color: rgba(139, 162, 255, 0.25);
+        box-shadow: 0 4px 20px rgba(139, 162, 255, 0.15);
+      }
+
+      .tech-tag:hover::before {
+        opacity: 1;
+      }
+
+      /* ── FAB Buttons ── */
+      .fab-btn {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .fab-btn::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #8ba2ff, #648aff);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .fab-btn:hover {
+        transform: translateY(-3px) scale(1.08);
+        box-shadow: 0 8px 30px rgba(139, 162, 255, 0.3);
+      }
+
+      .fab-btn:hover::before {
+        opacity: 1;
+      }
+
+      .fab-btn:hover .material-symbols-outlined {
+        color: white !important;
+      }
+
+      .fab-btn .material-symbols-outlined {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ── Header Animation ── */
+      .header-glass {
+        background: rgba(5, 5, 16, 0.6);
+        backdrop-filter: blur(20px) saturate(1.8);
+        -webkit-backdrop-filter: blur(20px) saturate(1.8);
+        border-bottom: 1px solid rgba(139, 162, 255, 0.05);
+        transition: all 0.4s ease;
+      }
+
+      .header-glass.scrolled {
+        background: rgba(5, 5, 16, 0.85);
+        border-bottom-color: rgba(139, 162, 255, 0.1);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      /* ── Nav Link Underline ── */
+      .nav-link {
+        position: relative;
+        transition: color 0.3s;
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #8ba2ff, #648aff);
+        border-radius: 999px;
+        transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      /* ── CTA Button ── */
+      .cta-btn {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 0 0 0 rgba(139, 162, 255, 0);
+      }
+
+      .cta-btn::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+      }
+
+      .cta-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(139, 162, 255, 0.35);
+      }
+
+      .cta-btn:hover::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      .cta-btn:active {
+        transform: scale(0.96);
+      }
+
+      /* ── Card Shine Effect ── */
+      .card-shine {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card-shine::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          to bottom right,
+          transparent 40%,
+          rgba(139, 162, 255, 0.03) 45%,
+          rgba(139, 162, 255, 0.06) 50%,
+          rgba(139, 162, 255, 0.03) 55%,
+          transparent 60%
+        );
+        transform: rotate(35deg) translateY(100%);
+        transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        pointer-events: none;
+      }
+
+      .card-shine:hover::after {
+        transform: rotate(35deg) translateY(-100%);
+      }
+
+      /* ── Counter Animation ── */
+      .counter-value {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ── Noise Texture Overlay ── */
+      .noise-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.025;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      /* ── Separator Line ── */
+      .gradient-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(139, 162, 255, 0.2), transparent);
+      }
+
+      /* ── Stats Section ── */
+      .stat-item {
+        text-align: center;
+        padding: 2rem 1rem;
+      }
+
+      .stat-value {
+        font-size: 3rem;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, #fff, #8ba2ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* ── Arrow Reveal ── */
+      .arrow-reveal {
+        opacity: 0;
+        transform: translateX(-8px);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .group:hover .arrow-reveal {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      /* ── Magnetic Button Effect ── */
+      .magnetic {
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* ── Stagger Delays ── */
+      .stagger-1 { transition-delay: 0.05s; }
+      .stagger-2 { transition-delay: 0.1s; }
+      .stagger-3 { transition-delay: 0.15s; }
+      .stagger-4 { transition-delay: 0.2s; }
+      .stagger-5 { transition-delay: 0.25s; }
+      .stagger-6 { transition-delay: 0.3s; }
+      .stagger-7 { transition-delay: 0.35s; }
+      .stagger-8 { transition-delay: 0.4s; }
+
+      /* ── Responsive ── */
+      @media (max-width: 768px) {
+        .orb { display: none; }
+        .stat-value { font-size: 2rem; }
+      }
+
+      /* ── Loading Screen ── */
+      .loader-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #050510;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        transition: opacity 0.6s ease, visibility 0.6s ease;
+      }
+
+      .loader-screen.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .loader-bar {
+        width: 200px;
+        height: 2px;
+        background: rgba(139, 162, 255, 0.1);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 1.5rem;
+      }
+
+      .loader-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #8ba2ff, #648aff);
+        border-radius: 999px;
+        animation: loaderProgress 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes loaderProgress {
+        0% { width: 0%; }
+        100% { width: 100%; }
+      }
+
+      .loader-text {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.05em;
+        color: white;
+        animation: loaderPulse 1.5s ease-in-out infinite;
+      }
+
+      @keyframes loaderPulse {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+      }
+    </style>
+  </head>
+  <body class="font-body selection:bg-primary selection:text-on-primary">
+
+    <!-- Loading Screen -->
+    <div class="loader-screen" id="loader">
+      <div class="loader-text">Coding Solutions</div>
+      <div class="loader-bar">
+        <div class="loader-fill"></div>
+      </div>
+    </div>
+
+    <!-- Background Effects -->
+    <div class="bg-grid"></div>
+    <div class="noise-overlay"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 w-full z-50 header-glass" id="header">
+      <div class="flex justify-between items-center px-8 py-5 max-w-7xl mx-auto">
+        <a href="#" class="flex items-center">
+          <img src="logo.png" alt="Coding Solutions" class="h-9 w-auto brightness-0 invert" />
+        </a>
+        <nav class="hidden md:flex gap-8 items-center">
+          <a class="nav-link active text-blue-400 font-semibold font-headline tracking-tight text-sm" href="#services">Services</a>
+          <a class="nav-link text-slate-400 font-medium font-headline tracking-tight text-sm hover:text-blue-300" href="#portfolio">Portfolio</a>
+          <a class="nav-link text-slate-400 font-medium font-headline tracking-tight text-sm hover:text-blue-300" href="#stats">About</a>
+          <a class="nav-link text-slate-400 font-medium font-headline tracking-tight text-sm hover:text-blue-300" href="#contact">Contact</a>
+          <button class="cta-btn ml-4 px-7 py-2.5 hero-gradient text-white rounded-full font-bold text-sm tracking-tight">
+            Let's Talk
+          </button>
+        </nav>
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-white" id="mobileMenuBtn">
+          <span class="material-symbols-outlined text-2xl">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-28 pb-24 px-6 max-w-7xl mx-auto relative z-10">
+
+      <!-- Hero Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-5" id="services">
+
+        <!-- Hero Bento Tile -->
+        <div class="md:col-span-4 lg:col-span-4 glass-panel glass-panel-hover card-shine rounded-2xl p-10 md:p-14 flex flex-col justify-center relative overflow-hidden reveal stagger-1">
+          <!-- Decorative Elements -->
+          <div class="absolute -top-32 -right-32 w-80 h-80 bg-primary/8 rounded-full blur-[100px]"></div>
+          <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/10 to-transparent"></div>
+
+          <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-primary/70 font-bold mb-6">
+            <span class="w-2 h-2 rounded-full bg-primary/50 animate-pulse"></span>
+            Digital Architecture
+          </span>
+
+          <h1 class="font-headline text-4xl sm:text-5xl md:text-7xl font-bold tracking-tighter text-white mb-6 leading-[0.95]">
+            Innovating the <br />
+            <span class="text-gradient">Future of Code</span>
+          </h1>
+          <p class="text-on-surface-variant text-base md:text-lg max-w-xl font-light leading-relaxed mb-8">
+            We architect premium digital experiences using cutting-edge
+            technology. From intelligent algorithms to seamless cloud
+            infrastructures, we build what's next.
+          </p>
+          <div class="flex gap-4 flex-wrap">
+            <button class="cta-btn px-8 py-3 hero-gradient text-white rounded-xl font-bold text-sm tracking-tight inline-flex items-center gap-2">
+              Start a Project
+              <span class="material-symbols-outlined text-lg">arrow_forward</span>
+            </button>
+            <button class="px-8 py-3 bg-white/5 hover:bg-white/10 text-white rounded-xl font-semibold text-sm tracking-tight transition-all duration-300 border border-white/10 hover:border-white/20 inline-flex items-center gap-2">
+              View Work
+              <span class="material-symbols-outlined text-lg">north_east</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Profile/Image Tile -->
+        <div class="md:col-span-2 lg:col-span-2 glass-panel rounded-2xl overflow-hidden relative min-h-[320px] reveal stagger-2 group">
+          <img
+            class="absolute inset-0 w-full h-full object-cover grayscale-[70%] group-hover:grayscale-0 transition-all duration-1000 opacity-50 group-hover:opacity-70 scale-105 group-hover:scale-100"
+            alt="Close-up of clean computer code on a dark monitor with neon blue and purple ambient lighting"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0dFsuGHbcIntBVusMCXgkQ8484gwsSMhMSvcXXkAAdxTpO2uqrBAEiH9Vzx7-2C9IC6cFi6sg0WcZgOIm2k3J6scmzLgISV4lYR3KEd3-vXcdixAr5M3rnpSwci0G0O7hsTo1q1FPFwlabNFVqtsi9lpKTDmnsvJZItRiMWWGqdPajMyDI9igXCBYGc6UNEPwCqEGp4OB_H8WRLDrM_CwK0NFzl6JHkazH1J7ssmq0Uajs2HibvdTLcxMxp6n_2mSWZyDeqbj38I"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#050510] via-transparent to-transparent"></div>
+          <div class="absolute bottom-8 left-8 right-8">
+            <span class="text-xs uppercase tracking-[0.3em] text-primary/70 font-bold mb-3 block">System Status</span>
+            <div class="flex items-center gap-3">
+              <div class="w-2.5 h-2.5 bg-green-500 rounded-full pulse-dot"></div>
+              <span class="font-headline font-bold text-xl text-white">Online &amp; Active</span>
+            </div>
+            <div class="mt-3 flex items-center gap-2 text-xs text-slate-500">
+              <span class="material-symbols-outlined text-sm">schedule</span>
+              <span id="uptimeCounter">99.9% uptime</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service: Web Dev -->
+        <div class="md:col-span-2 lg:col-span-2 glass-panel glass-panel-hover card-shine rounded-2xl p-8 group border border-white/[0.03] reveal stagger-3">
+          <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center mb-6 icon-glow border border-blue-500/10">
+            <span class="material-symbols-outlined text-blue-400">web</span>
+          </div>
+          <h3 class="font-headline text-xl font-bold text-white mb-3 flex items-center gap-2">
+            Web Dev
+            <span class="material-symbols-outlined text-primary/40 text-lg arrow-reveal">arrow_outward</span>
+          </h3>
+          <p class="text-on-surface-variant text-sm leading-relaxed">
+            High-performance, editorial websites built with React, Next.js, and
+            modern CSS architectures.
+          </p>
+        </div>
+
+        <!-- Service: App Dev -->
+        <div class="md:col-span-2 lg:col-span-2 glass-panel glass-panel-hover card-shine rounded-2xl p-8 group border border-white/[0.03] reveal stagger-4">
+          <div class="w-12 h-12 rounded-xl bg-violet-500/10 flex items-center justify-center mb-6 icon-glow border border-violet-500/10">
+            <span class="material-symbols-outlined text-violet-400">smartphone</span>
+          </div>
+          <h3 class="font-headline text-xl font-bold text-white mb-3 flex items-center gap-2">
+            App Dev
+            <span class="material-symbols-outlined text-primary/40 text-lg arrow-reveal">arrow_outward</span>
+          </h3>
+          <p class="text-on-surface-variant text-sm leading-relaxed">
+            Cross-platform mobile experiences that feel native, utilizing
+            Flutter and React Native expertise.
+          </p>
+        </div>
+
+        <!-- Service: AI Solutions -->
+        <div class="md:col-span-2 lg:col-span-2 glass-panel glass-panel-hover card-shine rounded-2xl p-8 group border border-white/[0.03] reveal stagger-5">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-6 icon-glow border border-emerald-500/10">
+            <span class="material-symbols-outlined text-emerald-400" style="font-variation-settings: &quot;FILL&quot; 1">psychology</span>
+          </div>
+          <h3 class="font-headline text-xl font-bold text-white mb-3 flex items-center gap-2">
+            AI Solutions
+            <span class="material-symbols-outlined text-primary/40 text-lg arrow-reveal">arrow_outward</span>
+          </h3>
+          <p class="text-on-surface-variant text-sm leading-relaxed">
+            Integrating LLMs and custom machine learning models into your
+            business workflow.
+          </p>
+        </div>
+      </div>
+
+      <!-- Stats Section -->
+      <div class="my-16 gradient-divider"></div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 my-16" id="stats">
+        <div class="stat-item reveal stagger-1">
+          <div class="stat-value counter-value" data-target="150" data-suffix="+">0+</div>
+          <div class="text-slate-500 text-sm font-medium uppercase tracking-widest">Projects</div>
+        </div>
+        <div class="stat-item reveal stagger-2">
+          <div class="stat-value counter-value" data-target="98" data-suffix="%">0%</div>
+          <div class="text-slate-500 text-sm font-medium uppercase tracking-widest">Success Rate</div>
+        </div>
+        <div class="stat-item reveal stagger-3">
+          <div class="stat-value counter-value" data-target="50" data-suffix="+">0+</div>
+          <div class="text-slate-500 text-sm font-medium uppercase tracking-widest">Clients</div>
+        </div>
+        <div class="stat-item reveal stagger-4">
+          <div class="stat-value counter-value" data-target="5" data-suffix="Y+">0Y+</div>
+          <div class="text-slate-500 text-sm font-medium uppercase tracking-widest">Experience</div>
+        </div>
+      </div>
+      <div class="gradient-divider"></div>
+
+      <!-- Second Grid Section -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 mt-16" id="portfolio">
+
+        <!-- Tech Stack Tile -->
+        <div class="lg:col-span-3 glass-panel glass-panel-hover card-shine rounded-2xl p-10 flex flex-col justify-between reveal stagger-6">
+          <div>
+            <span class="text-xs uppercase tracking-[0.3em] text-primary/60 font-bold mb-4 block">Technologies</span>
+            <h3 class="font-headline text-3xl font-bold text-white mb-8">
+              The Stack
+            </h3>
+            <div class="flex flex-wrap gap-3">
+              <span class="tech-tag px-5 py-2.5 bg-white/5 text-slate-300 rounded-full text-xs font-bold uppercase tracking-widest border border-white/5 cursor-default">TypeScript</span>
+              <span class="tech-tag px-5 py-2.5 bg-white/5 text-slate-300 rounded-full text-xs font-bold uppercase tracking-widest border border-white/5 cursor-default">Python</span>
+              <span class="tech-tag px-5 py-2.5 bg-white/5 text-slate-300 rounded-full text-xs font-bold uppercase tracking-widest border border-white/5 cursor-default">Docker</span>
+              <span class="tech-tag px-5 py-2.5 bg-white/5 text-slate-300 rounded-full text-xs font-bold uppercase tracking-widest border border-white/5 cursor-default">AWS</span>
+              <span class="tech-tag px-5 py-2.5 bg-white/5 text-slate-300 rounded-full text-xs font-bold uppercase tracking-widest border border-white/5 cursor-default">Kubernetes</span>
+              <span class="tech-tag px-5 py-2.5 bg-white/5 text-slate-300 rounded-full text-xs font-bold uppercase tracking-widest border border-white/5 cursor-default">GraphQL</span>
+              <span class="tech-tag px-5 py-2.5 bg-white/5 text-slate-300 rounded-full text-xs font-bold uppercase tracking-widest border border-white/5 cursor-default">React</span>
+              <span class="tech-tag px-5 py-2.5 bg-white/5 text-slate-300 rounded-full text-xs font-bold uppercase tracking-widest border border-white/5 cursor-default">Next.js</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cloud Services Tile -->
+        <div class="lg:col-span-3 glass-panel glass-panel-hover card-shine rounded-2xl p-10 flex flex-col justify-between group reveal stagger-7">
+          <div class="flex justify-between items-start">
+            <div class="w-14 h-14 rounded-xl hero-gradient flex items-center justify-center shadow-lg shadow-blue-500/20 icon-glow">
+              <span class="material-symbols-outlined text-white text-3xl">cloud</span>
+            </div>
+            <span class="material-symbols-outlined text-primary arrow-reveal">arrow_outward</span>
+          </div>
+          <div class="mt-8">
+            <h3 class="font-headline text-3xl font-bold text-white mb-3">
+              Cloud Services
+            </h3>
+            <p class="text-on-surface-variant leading-relaxed">
+              Scalable architecture design and seamless infrastructure
+              deployment on AWS, GCP & Azure.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Section -->
+      <div class="mt-20 reveal stagger-8" id="contact">
+        <div class="glass-panel rounded-3xl p-12 md:p-16 text-center relative overflow-hidden">
+          <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px]"></div>
+          <div class="relative z-10">
+            <span class="text-xs uppercase tracking-[0.3em] text-primary/60 font-bold mb-4 block">Ready to Build?</span>
+            <h2 class="font-headline text-3xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+              Let's create something <span class="text-gradient">extraordinary</span>
+            </h2>
+            <p class="text-on-surface-variant text-lg max-w-lg mx-auto mb-10 font-light">
+              Have a project in mind? We'd love to hear about it. Let's discuss how we can bring your vision to life.
+            </p>
+            <div class="flex gap-4 justify-center flex-wrap">
+              <button class="cta-btn px-10 py-4 hero-gradient text-white rounded-2xl font-bold text-base tracking-tight inline-flex items-center gap-3 shadow-lg shadow-blue-500/20">
+                <span class="material-symbols-outlined">rocket_launch</span>
+                Start a Conversation
+              </button>
+              <button class="px-10 py-4 bg-white/5 hover:bg-white/10 text-white rounded-2xl font-semibold text-base tracking-tight transition-all duration-300 border border-white/10 hover:border-white/20 inline-flex items-center gap-3">
+                <span class="material-symbols-outlined">mail</span>
+                Email Us
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Floating Action Buttons -->
+    <div class="fixed bottom-10 right-10 flex flex-col gap-3 z-40">
+      <a class="fab-btn w-13 h-13 rounded-xl glass-panel flex items-center justify-center text-primary shadow-2xl border border-white/5" href="#" style="width:52px;height:52px;">
+        <span class="material-symbols-outlined">chat</span>
+      </a>
+      <a class="fab-btn w-13 h-13 rounded-xl glass-panel flex items-center justify-center text-primary shadow-2xl border border-white/5" href="#" style="width:52px;height:52px;">
+        <span class="material-symbols-outlined">mail</span>
+      </a>
+      <a class="w-14 h-14 rounded-xl hero-gradient flex items-center justify-center text-white shadow-2xl shadow-blue-500/30 transition-all duration-300 hover:scale-110 hover:shadow-blue-500/50 active:scale-95" href="#">
+        <span class="material-symbols-outlined text-xl" style="font-variation-settings: &quot;FILL&quot; 1">connect_without_contact</span>
+      </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full relative z-10">
+      <div class="gradient-divider"></div>
+      <div class="py-14 flex flex-col md:flex-row justify-between items-center px-8 md:px-12 max-w-7xl mx-auto">
+        <a href="#" class="flex items-center mb-4 md:mb-0">
+          <img src="logo.png" alt="Coding Solutions" class="h-8 w-auto brightness-0 invert" />
+        </a>
+        <div class="flex gap-8 text-sm uppercase tracking-widest">
+          <a class="text-slate-600 hover:text-primary transition-colors duration-300" href="#">Privacy</a>
+          <a class="text-slate-600 hover:text-primary transition-colors duration-300" href="#">Terms</a>
+          <a class="text-slate-600 hover:text-primary transition-colors duration-300" href="#">Twitter</a>
+          <a class="text-slate-600 hover:text-primary transition-colors duration-300" href="#">GitHub</a>
+        </div>
+        <div class="mt-4 md:mt-0 text-slate-700 text-xs uppercase tracking-[0.2em]">
+          © 2025 Coding Solutions.
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+      // ── Loading Screen ──
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          document.getElementById('loader').classList.add('hidden');
+        }, 1800);
+      });
+
+      // ── Header Scroll Effect ──
+      const header = document.getElementById('header');
+      let lastScroll = 0;
+
+      window.addEventListener('scroll', () => {
+        const currentScroll = window.scrollY;
+        if (currentScroll > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+        lastScroll = currentScroll;
+      }, { passive: true });
+
+      // ── Intersection Observer for Reveal Animations ──
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+        revealObserver.observe(el);
+      });
+
+      // ── Counter Animation ──
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = parseInt(el.dataset.target);
+            const suffix = el.dataset.suffix || '';
+            const duration = 2000;
+            const startTime = performance.now();
+
+            function updateCounter(currentTime) {
+              const elapsed = currentTime - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+
+              // Ease out cubic
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const current = Math.round(eased * target);
+
+              el.textContent = current + suffix;
+
+              if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+              }
+            }
+
+            requestAnimationFrame(updateCounter);
+            counterObserver.unobserve(el);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      document.querySelectorAll('.counter-value').forEach(el => {
+        counterObserver.observe(el);
+      });
+
+      // ── Smooth Scroll for Nav Links ──
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === '#') return;
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // ── Magnetic Effect for CTAs ──
+      document.querySelectorAll('.cta-btn, .fab-btn').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+        });
+
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+
+      // ── Parallax effect on orbs with mouse ──
+      document.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 2;
+        const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+        document.querySelectorAll('.orb').forEach((orb, i) => {
+          const speed = (i + 1) * 8;
+          orb.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+        });
+      });
+
+      // ── Card 3D Tilt ──
+      document.querySelectorAll('.card-shine').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+
+          const tiltX = (y - 0.5) * 6;
+          const tiltY = (x - 0.5) * -6;
+
+          card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+          card.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+          setTimeout(() => {
+            card.style.transition = '';
+          }, 500);
+        });
+
+        card.addEventListener('mouseenter', () => {
+          card.style.transition = 'none';
+        });
+      });
+    </script>
+  </body>
+</html>
